@@ -1,0 +1,333 @@
+[hidden] {
+  display: none !important;
+}
+#enter .enter-text {
+  font-size: inherit;
+}
+.avatar-preview {
+  width: 30px;
+  height: 30px;
+  image-rendering: pixelated;
+}
+.game {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100dvh;
+  background: #23363a;
+}
+.game-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 8px
+    max(12px, env(safe-area-inset-left));
+  background: #17232d;
+  font-size: 0.9rem;
+  font-weight: 750;
+}
+.game-bar time {
+  color: #efbf77;
+  font: 1.3rem var(--pixel);
+}
+.game-controls {
+  margin-inline-start: auto;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.game-controls button,
+.camera-tools button,
+.opening-actions button {
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 4px;
+  padding: 0 10px;
+  background: #324e4f;
+  color: #fbf0d8;
+}
+.travel-status {
+  padding: 7px 12px;
+  background: #29494a;
+  font-size: 0.88rem;
+  min-height: 34px;
+}
+.world-view {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+}
+.world-view canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  touch-action: none;
+}
+.markers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.door-marker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  pointer-events: auto;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff0ce;
+  font: 700 0.88rem var(--pixel);
+}
+.door-badge {
+  display: grid;
+  place-items: center;
+  margin: 12px auto 0;
+  width: 25px;
+  height: 25px;
+  border: 1px solid #e8dfca;
+  border-radius: 50%;
+  background: #14292d;
+}
+.door-marker.goal .door-badge {
+  background: #e9b774;
+  color: #17232d;
+  border-color: #17232d;
+  outline: 2px solid #f2bf75;
+  outline-offset: 2px;
+}
+.door-marker:focus-visible {
+  outline: 3px solid #f2bf75;
+  outline-offset: 2px;
+}
+.camera-tools {
+  position: absolute;
+  right: max(8px, env(safe-area-inset-right));
+  bottom: max(8px, env(safe-area-inset-bottom));
+  display: flex;
+  gap: 5px;
+}
+.game-panel {
+  width: min(640px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 18px 20px 22px;
+  overscroll-behavior: contain;
+}
+.game-panel[data-kind='book'] {
+  width: min(720px, calc(100% - 24px));
+}
+.game-panel h2 {
+  padding-right: 36px;
+  font-size: 1.35rem;
+}
+.game-panel h2:focus {
+  outline: none;
+}
+.panel-body {
+  display: grid;
+  gap: 12px;
+}
+.panel-body h3 {
+  margin: 4px 0;
+}
+.panel-body button:not(.primary) {
+  border-radius: 4px;
+  border: 1px solid #61776e;
+  padding: 6px 11px;
+  background: #f4ebd6;
+  min-height: 44px;
+}
+.panel-body button[aria-pressed='true'] {
+  background: #29494a;
+  color: #fff8e5;
+}
+.book-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.place-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.place-list button {
+  width: 100%;
+  text-align: left;
+}
+@media (max-width: 600px) {
+  .game-panel[data-kind='scene'] {
+    margin: auto auto max(10px, env(safe-area-inset-bottom));
+  }
+  .game-panel[data-kind='book'] {
+    max-height: calc(100dvh - 12px);
+  }
+}
+
+.portrait {
+  width: 64px;
+  height: 64px;
+  image-rendering: pixelated;
+  border-radius: 5px;
+}
+.story-feedback {
+  padding: 10px 12px;
+  background: #f5ead2;
+  border-left: 3px solid #94774d;
+}
+.panel-body canvas:not(.portrait) {
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+.radio-dial {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  background: #29494a;
+  color: #f9e9c9;
+  border: 3px solid #182e32;
+  border-radius: 6px;
+}
+.radio-logo {
+  font: 700 1.6rem var(--pixel);
+  letter-spacing: 0.15em;
+  color: #29494a;
+}
+.radio-controls,
+.radio-presets {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+.radio-frequency {
+  font: 700 1.6rem var(--pixel);
+  padding: 6px 12px;
+  background: #17232d;
+  color: #f2ce8a;
+}
+.radio-dial label {
+  margin-top: 0;
+}
+.radio-dial input {
+  width: 100%;
+  min-height: 44px;
+  accent-color: #edb770;
+}
+.radio-dial input:focus-visible {
+  outline-color: #f1c67e;
+}
+.radio-transcript {
+  min-height: 3em;
+}
+.radio-schedule {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.radio-schedule th,
+.radio-schedule td {
+  padding: 4px 6px;
+  border-bottom: 1px solid #a39175;
+}
+.radio-schedule caption {
+  text-align: left;
+  font-weight: 800;
+}
+.setting-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.game-panel[data-kind='receipt'] {
+  width: min(495px, calc(100% - 24px));
+}
+.final-code {
+  font: 700 1.4rem var(--pixel);
+}
+.final-rows {
+  display: grid;
+  grid-template-columns: minmax(6rem, 32%) minmax(0, 1fr);
+  gap: 8px 12px;
+  margin: 0;
+}
+.final-rows dt,
+.final-rows dd {
+  margin: 0;
+  align-self: baseline;
+}
+.opening-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 10px;
+}
+.opening-actions button {
+  font-size: 0.78rem;
+  text-shadow: none;
+  background: #172f39;
+  color: #ffedcf;
+}
+.setting-range {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px;
+}
+.setting-range input {
+  grid-column: 1/-1;
+  width: 100%;
+  min-height: 44px;
+}
+.panel-body select {
+  min-height: 44px;
+  font: inherit;
+  color: inherit;
+  background: #f8eedb;
+  padding: 4px 8px;
+}
+.saved-slot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  border-bottom: 1px dashed #847e6e;
+  padding: 5px 0 9px;
+}
+.saved-slot h3 {
+  flex-basis: 100%;
+  overflow-wrap: anywhere;
+}
+#save-file {
+  width: 100%;
+  min-height: 44px;
+}
+@media (max-height: 470px) {
+  .opening-actions {
+    margin-top: 7px;
+  }
+  .hero {
+    top: 47%;
+  }
+}
+.panel-body canvas.proof-art {
+  width: min(256px, 100%);
+  justify-self: center;
+  border: 1px solid #58695f;
+  border-radius: 3px;
+}
