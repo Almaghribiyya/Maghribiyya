@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#17232d" />
+    <meta
+      name="description"
+      content="Paket terakhir hari ini dikirim besok. Telusuri resi Maghrib Express di Kampung Maghribiyya."
+    />
+    <link rel="icon" href="/paket.svg" />
+    <title>Salah Alamat · Satu Kampung, Seribu Misteri.</title>
+  </head>
+  <body>
+    <main id="opening">
+      <canvas id="view" aria-hidden="true"></canvas>
+      <header>
+        <span
+          ><img src="/paket.svg" width="30" height="30" alt="" /><b data-copy="brand"
+            >Maghrib Express</b
+          ></span
+        >
+        <time datetime="2003-11-07T16:30">16.30</time>
+      </header>
+      <section class="hero">
+        <p class="date" data-copy="date"></p>
+        <h1><span class="sr">Salah Alamat</span><canvas id="logo" aria-hidden="true"></canvas></h1>
+        <p class="sub" data-copy="tagline">Satu Kampung, Seribu Misteri.</p>
+        <button id="enter">
+          <span class="enter-text" data-copy="enter"></span><span aria-hidden="true">→</span>
+        </button>
+        <div id="opening-controls"></div>
+      </section>
+      <footer>
+        <span aria-hidden="true">◆</span><b data-copy="village"></b
+        ><span aria-hidden="true">◆</span>
+      </footer>
+      <noscript>Aktifkan JavaScript untuk membuka kiriman.</noscript>
+    </main>
+    <dialog id="opening-dialog" aria-labelledby="heading">
+      <button class="close" aria-label="Tutup">×</button>
+      <form id="profile">
+        <p class="tag" data-copy="brand"></p>
+        <h2 id="heading" data-copy="heading"></h2>
+        <p data-copy="intro"></p>
+        <label for="name" data-copy="name"></label>
+        <input
+          id="name"
+          name="courier"
+          autocomplete="off"
+          maxlength="24"
+          required
+          pattern=".*\S.*"
+        />
+        <fieldset>
+          <legend data-copy="avatar"></legend>
+          <label
+            ><input type="radio" name="avatar" value="l" checked /><span data-copy="l"></span
+          ></label>
+          <label><input type="radio" name="avatar" value="p" /><span data-copy="p"></span></label>
+        </fieldset>
+        <button class="primary">
+          <span data-copy="read"></span> <span aria-hidden="true">→</span>
+        </button>
+      </form>
+      <section id="receipt" hidden>
+        <p class="tag" data-copy="brand"></p>
+        <h2 id="number" tabindex="-1" data-copy="number"></h2>
+        <dl>
+          <dt data-copy="sender"></dt>
+          <dd id="sender"></dd>
+          <dt data-copy="receiver"></dt>
+          <dd data-copy="recipient"></dd>
+          <dt data-copy="addressLabel"></dt>
+          <dd data-copy="address"></dd>
+          <dt data-copy="sentLabel"></dt>
+          <dd data-copy="sent"></dd>
+        </dl>
+        <p class="note" data-copy="note"></p>
+        <button class="primary" id="find-address" data-copy="find"></button>
+      </section>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
