@@ -46,7 +46,7 @@ export function start(profile: Profile, id: string): Journey {
 export function canAnswer(run: Journey) {
   switch (run.step) {
     case 0:
-      return run.place === 'warung' && run.firstReply !== null
+      return run.firstReply !== null && ['warung', 'biru', 'hijau', 'bengkel'].includes(run.place)
     case 1:
       return (
         run.interviews.length === witnesses.length &&

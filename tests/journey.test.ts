@@ -34,3 +34,16 @@ test('P1 mewajibkan pilihan, menjaga respons pertama, dan pulih setelah dua kesa
   expect(run.reply).toBe('dengar')
   expect(p1(run)).toMatchObject({ step: 1, errors: 2, errorsByPuzzle: [2, 0, 0, 0, 0] })
 })
+
+test('P1 dapat dijawab dari lokasi kandidat setelah mendapat patokan Yati', () => {
+  const house = (run: Journey) => dispatch(run, { type: 'arrive', place: 'biru' })
+  const uninformed = house(base())
+  expect(p1(uninformed)).toBe(uninformed)
+
+  const informed = dispatch(base(), { type: 'reply', reply: 'dengar' })
+  const wrongDoor = dispatch(informed, { type: 'arrive', place: 'bengkel' })
+  expect(wrongDoor.errors).toBe(0)
+  const retry = p1(wrongDoor, 'bengkel')
+  expect(retry).toMatchObject({ step: 0, errors: 1 })
+  expect(p1(house(retry))).toMatchObject({ step: 1, errors: 1, place: 'biru' })
+})
