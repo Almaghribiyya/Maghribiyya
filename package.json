@@ -1,0 +1,38 @@
+{
+  "name": "salah-alamat",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Satu kiriman dari hari esok. Cerita interaktif berlatar Maghribiyya, 2003.",
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "test": "vitest run",
+    "check": "tsc --noEmit && eslint src tests e2e && prettier --check src tests e2e",
+    "verify": "npm run check && npm test",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test:e2e": "playwright test",
+    "cf:dev": "npm run build && wrangler dev",
+    "cf:check": "npm run build && wrangler deploy --dry-run",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "@fontsource-variable/pixelify-sans": "^5.2.0",
+    "@fontsource-variable/plus-jakarta-sans": "^5.2.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.58.0",
+    "eslint": "^10.17.0",
+    "prettier": "^3.7.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.50.0",
+    "vite": "^8.4.2",
+    "vitest": "^4.0.0",
+    "wrangler": "^4.60.0"
+  }
+}
