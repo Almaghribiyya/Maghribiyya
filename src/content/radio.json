@@ -1,0 +1,60 @@
+{
+  "title": "Pemutar Radio Maghrib FM",
+  "channels": [
+    {
+      "frequency": "88.2",
+      "text": "Gitar dua akor."
+    },
+    {
+      "frequency": "91.5",
+      "text": "Tambal ban Bang Ucup. Tekanan ban boleh turun, semangat jangan."
+    },
+    {
+      "frequency": "96.7",
+      "text": "Jadwal pasar besok."
+    },
+    {
+      "frequency": "101.3",
+      "text": "Radio Maghrib FM. Menemani Anda, dari kemarin hingga esok hari."
+    },
+    {
+      "frequency": "107.0",
+      "text": "Derau, disusul napas pendek."
+    }
+  ],
+  "legend": "Lambang tiga garis",
+  "display": "Kanal FM",
+  "next": "Kanal berikutnya",
+  "previous": "Kanal sebelumnya",
+  "lock": "Kunci siaran",
+  "warningDengar": "Terima kasih sudah mau mendengar. Ada satu sisi lagi yang perlu didengar.",
+  "warningBuru": "Bu Yati titip pesan. Kalau orang tua bicara, didengarkan dulu, ya.",
+  "announcement": "Sabtu, 8 November. Kami menerima laporan kehilangan seorang kurir bernama {nama}. Terakhir terlihat di rumah nomor nol.",
+  "nisa": "Lho, aku belum baca itu. Kertas beritanya saja masih kosong.",
+  "cassette": "Pemutar dan arsip kaset",
+  "play": "Putar rekaman",
+  "played": "Memutar pola bunyi. Transkrip tetap tersedia.",
+  "silent": "Suara nonaktif. Baca transkrip di bawah.",
+  "transcript": "Bel sepeda. Tiga nada naik. Satu ketuk kayu. Suara kertas dibalik.",
+  "table": "Jadwal studio",
+  "headers": ["Jam", "Acara", "Tanda pembuka"],
+  "schedule": [
+    ["16.30", "Lagu permintaan", "Bel sepeda, dua nada"],
+    ["17.30", "Salam terakhir", "Bel sepeda, tiga nada, satu ketuk"],
+    ["18.15", "Menutup pintu", "Tiga nada, dua ketuk"]
+  ],
+  "flip": "Balik pita",
+  "sideTitle": "Pesan kaset sisi B",
+  "side": "Kalau kamu mendengar ini, aku masih bisa pulang. Tunjukkan fotonya pada Nisa dan minta dia menghapus pengumumannya.",
+  "enable": "Nyalakan suara",
+  "mute": "Matikan suara",
+  "soundUnavailable": "Audio tidak tersedia di peramban ini. Semua petunjuk dapat dibaca.",
+  "personal": "Efek personal",
+  "personalLine": "Ada yang mencarimu.",
+  "tab": "Tadi ke mana?",
+  "compare": [
+    "Rumah No. 6: kisi persegi tetap ada, cat biru menghilang.",
+    "Bengkel Bang Ucup: pintu gulung tertutup.",
+    "Di timur studio foto: lahan kosong berubah menjadi rumah dengan kisi bulan sabit."
+  ]
+}
