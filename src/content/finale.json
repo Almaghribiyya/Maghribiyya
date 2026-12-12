@@ -1,0 +1,70 @@
+{
+  "title": "Ke mana paket ini harus pergi?",
+  "review": "Periksa lagi",
+  "next": "Mulai lagi",
+  "confirm": "Konfirmasi kiriman",
+  "back": "Tinjau keputusan",
+  "view": "Lihat resi akhir",
+  "result": "Resi akhir Maghrib Express",
+  "reviewHeading": "Bukti di tasmu",
+  "decisions": {
+    "serahkan": "Titipkan kepada Nisa",
+    "selipkan": "Selipkan di No. 6 sesuai alamat hari ini",
+    "retur": "Kembalikan kepada pengirim"
+  },
+  "endings": {
+    "tepat": {
+      "title": "Tepat Waktu",
+      "recipient": "Nisa, Radio Maghrib FM",
+      "text": "Nisa mengganti pengumuman dengan lagu permintaan. Kau tiba di rumah sebelum makan malam. Besok pagi, sebuah kaset kosong terselip di tasmu."
+    },
+    "salah": {
+      "title": "Salah Alamat",
+      "recipient": "Rumah No. 6",
+      "text": "Dari balik pintu terdengar bunyi stempel. Kau menengok tanganmu. Paket itu masih di sana, sekarang dengan dua cap."
+    },
+    "kembali": {
+      "title": "Kembali ke Pengirim",
+      "recipient": "{nama}",
+      "text": "Di pos, buku penerimaan Jumat sudah kau tandatangani. Besok, tangan yang sama akan mengirim paket ini."
+    },
+    "nol": {
+      "title": "Resi Nomor Nol",
+      "recipient": "Nisa, Rumah No. 0",
+      "text": "Nisa melihat foto, memutar sisi B, lalu menghapus berita di pita sumber. Sabtu, namamu dibacakan sebagai pengirim salam untuk Bu Yati. Di foto lama, di tempatmu berdiri, tinggal payung yang menetes."
+    }
+  },
+  "traits": {
+    "careful": "Pendengar yang teliti",
+    "hurry": "Selalu buru-buru",
+    "curious": "Terlalu penasaran"
+  },
+  "labels": {
+    "courier": "Kurir",
+    "duration": "Waktu aktif",
+    "proof": "Bukti",
+    "score": "Skor",
+    "trait": "Sifat kurir",
+    "received": "Tanggal terima",
+    "ending": "Hasil",
+    "decision": "Keputusan"
+  },
+  "received": "Jumat, 7 November 2003",
+  "thanks": "Terima kasih telah mempercayakan hari kemarin Anda kepada kami.",
+  "download": "Unduh resi PNG",
+  "share": "Bagikan resi",
+  "hide": "Samarkan nama pada PNG",
+  "hidden": "Kurir Maghrib Express",
+  "saved": "Resi PNG siap diunduh.",
+  "failed": "Resi PNG belum dapat dibuat. Coba lagi.",
+  "shared": "Resi siap dibagikan.",
+  "shareFailed": "Berbagi tidak tersedia. Gunakan unduhan PNG.",
+  "memories": [
+    "Lho, balik lagi? Kemarin paketnya belum sampai juga?",
+    "Kali ini jangan lewat jembatan itu lagi."
+  ],
+  "forget": "Lupakan kunjungan",
+  "forgetAsk": "Hapus ingatan kunjungan kampung?",
+  "forgetYes": "Lupakan",
+  "forgetNo": "Kembali ke pengaturan"
+}
