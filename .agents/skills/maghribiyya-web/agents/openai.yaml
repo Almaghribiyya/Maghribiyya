@@ -1,0 +1,4 @@
+interface:
+  display_name: "Maghribiyya · Web"
+  short_description: "Bangun interaksi satu ketukan dan navigasi HP"
+  default_prompt: "Gunakan $maghribiyya-web untuk menyambungkan denah, buku saku, dan navigasi satu ketukan."

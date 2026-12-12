@@ -1,0 +1,4 @@
+interface:
+  display_name: "Maghribiyya · Uji"
+  short_description: "Uji peramban, empat akhir, dan kesiapan Wrangler"
+  default_prompt: "Gunakan $maghribiyya-uji untuk memeriksa jalur browser desktop dan HP sebelum rilis."
