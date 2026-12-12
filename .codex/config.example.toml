@@ -1,0 +1,9 @@
+# Opsional. Salin blok yang diperlukan ke .codex/config.toml sesudah meninjau URL.
+# Aktifkan hanya bila ingin memakai dokumentasi jarak jauh dalam sesi pengembangan.
+[mcp_servers.cloudflare_docs]
+url = "https://docs.mcp.cloudflare.com/mcp"
+enabled = false
+
+[mcp_servers.openaiDeveloperDocs]
+url = "https://developers.openai.com/mcp"
+enabled = false
