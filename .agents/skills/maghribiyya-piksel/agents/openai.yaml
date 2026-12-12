@@ -1,0 +1,4 @@
+interface:
+  display_name: "Maghribiyya · Piksel"
+  short_description: "Gambar kampung dan periksa piksel pada layar kecil"
+  default_prompt: "Gunakan $maghribiyya-piksel untuk menyusun sprite dan memeriksa peta Maghribiyya pada tiga fase."

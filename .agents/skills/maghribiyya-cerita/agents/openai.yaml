@@ -1,0 +1,4 @@
+interface:
+  display_name: "Maghribiyya · Cerita"
+  short_description: "Jaga bukti, dialog, dan empat akhir Salah Alamat"
+  default_prompt: "Gunakan $maghribiyya-cerita untuk menguji alur paket dari masa depan sampai empat akhir."
