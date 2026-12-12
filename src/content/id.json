@@ -1,0 +1,65 @@
+{
+  "opening": {
+    "brand": "Maghrib Express",
+    "date": "Jumat, 7 November 2003",
+    "tagline": "Satu Kampung, Seribu Misteri.",
+    "enter": "Periksa paket",
+    "village": "Kampung Maghribiyya",
+    "heading": "Kurir baru, ya?",
+    "intro": "Kuliah baru selesai. Di dasar tasmu masih ada satu paket yang tak tercatat di daftar kiriman.",
+    "name": "Nama panggilan",
+    "alias": "Boleh pakai nama samaran",
+    "avatar": "Pilih kurir",
+    "l": "Laki-laki",
+    "p": "Perempuan",
+    "read": "Baca resi",
+    "number": "MGE-071103-000",
+    "sender": "Pengirim",
+    "receiver": "Penerima",
+    "recipient": "Penyiar terakhir Radio Maghrib FM",
+    "addressLabel": "Alamat",
+    "address": "Rumah biru sesudah warung, sebelum jembatan. Kampung Maghribiyya.",
+    "sentLabel": "Tanggal kirim",
+    "sent": "Sabtu, 8 November 2003",
+    "note": "Itu namamu. Dan tanggal kirimnya… besok.",
+    "find": "Cari alamat",
+    "motto": "Selalu sampai pada waktunya."
+  },
+  "places": {
+    "pos": "Pos Maghrib Express",
+    "warung": "Warung Bu Yati",
+    "biru": "Rumah biru No. 6",
+    "bengkel": "Bengkel Bang Ucup",
+    "rt": "Rumah Pak RT",
+    "hijau": "Rumah bergenteng hijau",
+    "studio": "Studio Radio Maghrib FM",
+    "ronda": "Pos ronda",
+    "foto": "Bekas studio foto",
+    "tua": "Rumah tua No. 0",
+    "empty": "Tanah kosong",
+    "six": "Rumah No. 6"
+  },
+  "book": {
+    "name": "Buku saku",
+    "tabs": {
+      "kiriman": "Kiriman",
+      "petunjuk": "Petunjuk",
+      "bukti": "Bukti",
+      "denah": "Denah"
+    },
+    "empty": "Belum ada catatan.",
+    "places": "Daftar tujuan",
+    "compare": "Bandingkan denah"
+  },
+  "world": {
+    "close": "Tutup",
+    "settings": "Pengaturan",
+    "map": "Denah kampung",
+    "walk": "Berjalan ke",
+    "ride": "Naik motor ke",
+    "arrived": "Tiba di",
+    "zoomIn": "Perbesar denah",
+    "zoomOut": "Perkecil denah",
+    "recenter": "Ikuti kurir"
+  }
+}

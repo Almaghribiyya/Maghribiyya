@@ -1,0 +1,250 @@
+{
+  "cast": {
+    "yati": {
+      "name": "Bu Yati",
+      "places": ["warung", "warung", "warung"],
+      "lines": [
+        "Lha, kalau kucingnya pindah, alamatnya ikut pindah?",
+        "Jemuranku belum kering. Kalau lewat studio, ingat pesanku.",
+        "Kursinya kubalik dulu. Kamu kalau pulang, jangan lupa makan."
+      ],
+      "again": [
+        "Dari posmu, Dek. Kisi jendela itu awet.",
+        "Angin dari sungai, jemuran malah mandi lagi.",
+        "Monggo duduk. Kursi yang satu masih kering."
+      ]
+    },
+    "darma": {
+      "name": "Pak Darma",
+      "places": ["rt", "rt", "ronda"],
+      "lines": [
+        "Nomor, hari, lalu tanggal. Kalau tertukar, suratnya ikut tersesat.",
+        "Jumat, tujuh November. Daftar dinasnya masih saya pegang.",
+        "Di catatan saya, kampung ini punya sembilan pintu. Malam ini saya hitung lagi."
+      ],
+      "again": [
+        "Arsipnya di rak paling kiri.",
+        "Saya bawa daftar itu kalau nanti pindah ke pos ronda.",
+        "Ada kolom kosong. Saya belum berani tulis nomornya."
+      ]
+    },
+    "ucup": {
+      "name": "Bang Ucup",
+      "places": ["bengkel", "bengkel", "warung"],
+      "lines": [
+        "Kalau sudah lihat bengkel saya, berarti sampean kebablasan.",
+        "Rolling door saya tutup. Yang belum ditambal tinggal langit.",
+        "Teh panas satu. Suspensi hati saya lagi keras."
+      ],
+      "again": [
+        "Dari warung belum sampai sungai, lho.",
+        "Kalau motor batuk, besok saja. Kalau sampean batuk, minum dulu.",
+        "Bengkel tutup, obrolan masih buka."
+      ]
+    },
+    "wiryo": {
+      "name": "Mbah Wiryo",
+      "places": ["hijau", "foto", "foto"],
+      "lines": [
+        "Banjir sembilan delapan itu membawa kursi, tetapi tidak membawa bingkai jendela.",
+        "Foto tua itu kalau dibalik lebih cerewet daripada saya.",
+        "Kertas foto tidak lupa. Yang lupa kadang orang yang memegangnya."
+      ],
+      "again": [
+        "Nomornya bulat seperti telur.",
+        "Monggo lihat capnya. Masih terbaca.",
+        "Kisinya masih sama, toh?"
+      ]
+    },
+    "nisa": {
+      "name": "Nisa",
+      "places": ["studio", "studio", "tua"],
+      "lines": [
+        "Lampu SIARAN menyala. Seorang penyiar terlihat di balik kaca.",
+        "Lho, aku belum baca itu. Kertas beritanya saja masih kosong.",
+        "Yang hilang itu bukan paketnya, Dek. Lihat siapa yang melapor besok."
+      ],
+      "again": [
+        "Belum ada nama penyiar di pintu.",
+        "Rekamannya kutinggal di pemutar. Bisa kau ulang.",
+        "Aku tunggu di pagar. Bawa apa pun yang perlu kulihat."
+      ]
+    },
+    "dimas": {
+      "name": "Dimas",
+      "places": ["warung", "lapangan", "hijau"],
+      "lines": [
+        "Kalau ada kucing di depannya, itu rumahnya! Eh, dia malah ke warung.",
+        "Aku sampai simpang duluan. Motormu kalah sama sandal jepit.",
+        "Aku jaga teras. Tadi ada yang lewat, payungnya menetes."
+      ],
+      "again": [
+        "Kucingnya punya alamat lebih banyak daripada Pak RT.",
+        "Aku lewat lapangan, makanya cepat!",
+        "Jangan bilang Ibu aku belum ganti sandal."
+      ]
+    },
+    "hasan": {
+      "name": "Pak Hasan",
+      "places": ["ronda", "jembatan", "ronda"],
+      "lines": [
+        "Kentongan bunyi sekali, padahal belum jam ronda.",
+        "Dari tepi jembatan terdengar satu ketuk. Saya tidak bilang siapa yang mengetuk.",
+        "Saya catat satu ketuk. Nama pengetuknya biar kosong."
+      ],
+      "again": [
+        "Kalau kentongan dua kali, baru saya bangun.",
+        "Jembatan aman. Langkahnya saja yang kedengaran dobel.",
+        "Catat tanggalnya juga, ya."
+      ]
+    }
+  },
+  "locations": {
+    "pos": "Kotak kuning Maghrib Express masih terbuka. Daftar kiriman hari ini tak mencatat paketmu.",
+    "warung": "Kaleng biskuitnya berisi kerupuk. Seekor kucing baru saja pindah ke bawah bangku.",
+    "biru": "Kisi persegi membingkai pintu. Secarik kuitansi terselip di sebelah gagang.",
+    "bengkel": "Ban gantung berputar pelan. Dari sini, warung berada di seberang jembatan.",
+    "rt": "Map surat berjajar menurut nomor. Di atasnya ada daftar dinas penyiar.",
+    "hijau": "Dua susun genteng menghadap gang. Di teras, ada bangku berlapis koran.",
+    "studio": "Lambang tiga garis menempel di serambi. Pemutar dan arsip ada di meja sebelah kaca.",
+    "ronda": "Di bawah kentongan ada buku dengan kolom jam, tanggal, dan siapa yang lewat.",
+    "foto": "Papan kamera sudah pudar. Di dalam, bingkai kontak masih berjejer di rak.",
+    "tua": "Dari arah studio foto, gang berakhir di sini.",
+    "empty": "Lahan berumput dengan dua jejak batu. Denah sore tidak mencatat pintu di sini."
+  },
+  "clock": {
+    "sore": "16.30",
+    "senja": "17.30",
+    "malam": "18.15"
+  },
+  "goals": [
+    "Mulai di Warung Bu Yati. Ikuti ancer-ancer dari pos.",
+    "Bandingkan keterangan Bu Yati, Pak Darma, dan Mbah Wiryo.",
+    "Cari kanal penutup di studio radio.",
+    "Cocokkan bunyi pembuka dengan jadwal studio.",
+    "Bandingkan denah sore dan malam. Temui Nisa di ujung gang.",
+    "Periksa bukti dan bicarakan kiriman dengan Nisa."
+  ],
+  "replies": {
+    "dengar": "Sebentar, Bu. Patokannya dari arah mana?",
+    "buru": "Siap, Bu. Sudah hafal!",
+    "answerDengar": "Dari posmu, Dek. Ingat, yang dicat bisa ganti. Kisi jendela itu awet.",
+    "answerBuru": "Hafal kok petanya kebalik. Dimas menunjuk rute dari barat.",
+    "revise": "Dengarkan Bu Yati sampai selesai",
+    "required": "Bu Yati masih menunggu jawabanmu."
+  },
+  "interviews": {
+    "yati": "Nisa masih beli gula di sini kemarin.",
+    "darma": "Tempat tinggalnya sudah berubah. Daftar dinas Jumat, penyiar penutup Nisa bertugas di studio baru.",
+    "wiryo": "Studio di rumah biru yang dulu sudah kosong sejak banjir sembilan delapan. Nomornya bulat seperti telur."
+  },
+  "puzzles": [
+    {
+      "question": "Tandai rumah sesuai resi hari ini",
+      "options": [
+        ["biru", "Rumah biru No. 6"],
+        ["hijau", "Rumah bergenteng hijau"],
+        ["bengkel", "Bengkel Bang Ucup"]
+      ],
+      "wrong": "Bang Ucup: Kalau sudah lihat bengkel saya, berarti sampean kebablasan.",
+      "help": [
+        "Mulai dari pos.",
+        "Cari pintu di jalan utama setelah tenda garis dan sebelum sungai."
+      ],
+      "right": "Rumah 6 berada di jalan utama setelah warung dan sebelum sungai. Di luar pintunya ada kuitansi."
+    },
+    {
+      "question": "Ke mana harus mencari Nisa untuk urusan siaran hari ini?",
+      "options": [
+        ["biru", "Rumah biru No. 6"],
+        ["studio", "Studio Radio Maghrib FM"],
+        ["hijau", "Rumah bergenteng hijau"]
+      ],
+      "wrong": "Coba pisahkan alamat tinggal dari alamat kerja.",
+      "help": [
+        "Kapan ia menyerahkan kunci?",
+        "Pak RT mencatat tempat dinas, bukan tempat tinggal."
+      ],
+      "right": "Beli gula belum tentu pulang ke rumah yang sama. Pak RT menyerahkan daftar dinas Jumat."
+    },
+    {
+      "question": "Temukan salam untuk besok",
+      "options": [],
+      "wrong": "Siaran ini tidak punya salam penutup.",
+      "help": ["Lihat selebaran Pak RT.", "Ada tiga garis setelah 101."],
+      "right": "Rekaman sisi A tersimpan di arsip pemutar."
+    },
+    {
+      "question": "Pukul berapa rekaman dimulai?",
+      "options": [
+        ["16.30", "16.30"],
+        ["17.30", "17.30"],
+        ["18.15", "18.15"]
+      ],
+      "wrong": "Jumlah bunyi di ujung pita berbeda.",
+      "help": ["Perhatikan ketukan terakhir.", "Ada satu ketuk sesudah tiga nada."],
+      "right": "Nisa meninggalkan catatan di serambi sebelum keluar menghadapi kabut."
+    },
+    {
+      "question": "Di mana studio lama pada denah malam?",
+      "options": [
+        ["biru", "Rumah No. 6"],
+        ["studio", "Studio Radio Maghrib FM"],
+        ["tua", "Rumah tua No. 0"]
+      ],
+      "wrong": "Cocokkan kisi dengan catatan Nisa.",
+      "help": [
+        "Cari perubahan bentuk, bukan warna.",
+        "Di timur studio foto ada jendela bulan sabit."
+      ],
+      "right": "Kisi bulan sabit mengapit label kuningan di pagar."
+    }
+  ],
+  "proofs": [
+    {
+      "title": "Kuitansi kunci No. 6",
+      "text": "Pada 6 November 2003, Nisa menyerahkan kunci No. 6."
+    },
+    {
+      "title": "Daftar dinas dan selebaran",
+      "text": "Jumat, 7 November: Nisa, penyiar penutup di studio baru. Radio Maghrib FM · Seratus satu koma …"
+    },
+    {
+      "title": "Rekaman sisi A",
+      "text": "Sabtu, 8 November. Kami menerima laporan kehilangan seorang kurir bernama {nama}. Terakhir terlihat di rumah nomor nol."
+    },
+    {
+      "title": "Catatan Nisa",
+      "text": "Studio lama punya kisi bulan sabit. Dari bekas tukang foto, jalan ke timur. Jangan menyeberang sungai."
+    },
+    {
+      "title": "Label kuningan No. 0",
+      "text": "Radio Maghrib · No. 0. Di balik kisi bulan sabit, masih ada bekas kabel menuju sungai."
+    }
+  ],
+  "photo": {
+    "title": "Cetak kontak 1998",
+    "flip": "Balik foto",
+    "front": "Kisi bulan sabit, jaket Maghrib Express, dan wajah yang tertutup cap tanggal.",
+    "text": "Radio Maghrib, No. 0, sebelum banjir."
+  },
+  "ui": {
+    "talk": "Bicara dengan",
+    "look": "Periksa sekitar",
+    "confirm": "Konfirmasi jawaban",
+    "cancel": "Pilih lagi",
+    "hint": "Minta petunjuk",
+    "show": "Tunjukkan jalannya",
+    "choose": "Pilih jawaban",
+    "obtained": "Masuk ke buku saku",
+    "continue": "Lanjutkan",
+    "seen": "Sudah dicatat",
+    "missing": "Belum diwawancarai",
+    "observers": "Keterangan warga",
+    "check": "Periksa petunjuk",
+    "return": "Kembali ke tempat",
+    "before": "Denah sore",
+    "after": "Denah malam",
+    "mapText": "Pos, warung, dan No. 6 berurutan di barat sungai. Bengkel dan studio baru ada di timur. Studio foto ada di gang selatan."
+  }
+}
