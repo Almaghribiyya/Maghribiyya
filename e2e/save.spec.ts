@@ -101,3 +101,76 @@ test('M5 · mode memori saat penyimpanan ditolak dan ekspor tersedia', async ({
   await hit(hasTouch)(control(modal(page), 'Ekspor JSON'))
   expect((await waiting).suggestedFilename()).toBe('salah-alamat-slot.json')
 })
+
+test('Revisi · simpanan versi 1 lanjut dari kaset, lalu dapat diekspor dan diimpor lagi', async ({
+  page,
+  hasTouch,
+}) => {
+  test.setTimeout(65000)
+  const oldSave = {
+    version: 1,
+    id: 'progres-versi-awal',
+    name: 'Ayu',
+    avatar: 'p',
+    place: 'studio',
+    step: 3,
+    errors: 1,
+    errorsByPuzzle: [0, 0, 1, 0, 0],
+    firstReply: 'buru',
+    reply: 'dengar',
+    interviews: ['yati', 'darma', 'wiryo'],
+    proofs: ['b1', 'b2', 'b3'],
+    photo: true,
+    sideB: false,
+    visits: ['yati:sore', 'darma:sore', 'wiryo:sore'],
+    personalSeen: false,
+    activeMs: 90000,
+    decision: null,
+  }
+  const press = hit(hasTouch)
+  const dialog = modal(page)
+  async function importSave(buffer: Buffer, slot: number) {
+    await press(control(page, 'Simpanan'))
+    await dialog.getByLabel('Pilih berkas simpanan').setInputFiles({
+      name: 'perjalanan.json',
+      mimeType: 'application/json',
+      buffer,
+    })
+    await press(control(dialog, `Slot ${slot} · Kosong`))
+    await press(control(dialog, 'Impor ke slot ini'))
+    await expect(dialog).toContainText('Simpanan berhasil diimpor')
+    await press(control(dialog, 'Tutup'))
+  }
+  await page.goto('/')
+  await importSave(Buffer.from(JSON.stringify(oldSave)), 1)
+  await continueSlot(page, hasTouch, 'Slot 1 · Ayu')
+  await expect(dialog).toHaveAccessibleName('Studio Radio Maghrib FM')
+  await press(control(dialog, 'Cocokkan bunyi dengan jadwal siaran'))
+  await press(control(dialog, '17.30'))
+  await press(control(dialog, 'Konfirmasi jawaban'))
+  await expect(dialog).toHaveAccessibleName('Catatan Nisa di belakang jadwal')
+  await press(control(dialog, 'Lanjutkan'))
+  await page.reload()
+  await continueSlot(page, hasTouch, 'Slot 1 · Ayu')
+  await expect(page.locator('.game-bar time')).toHaveText('18.15')
+  await expect(dialog).toHaveAccessibleName('Studio Radio Maghrib FM')
+  await press(control(dialog, 'Kaset dari paket'))
+  await press(control(dialog, 'Balik kaset ke sisi B'))
+  await returnHome(page, hasTouch)
+  await press(control(page, 'Simpanan'))
+  const waiting = page.waitForEvent('download')
+  await press(control(dialog.locator('.saved-slot').first(), 'Ekspor JSON'))
+  const buffer = await readFile((await (await waiting).path())!)
+  expect(JSON.parse(buffer.toString())).toMatchObject({
+    ...oldSave,
+    step: 4,
+    proofs: ['b1', 'b2', 'b3', 'b4'],
+    sideB: true,
+    activeMs: expect.any(Number),
+  })
+  await press(control(dialog, 'Tutup'))
+  await importSave(buffer, 2)
+  await continueSlot(page, hasTouch, 'Slot 2 · Ayu')
+  await press(control(dialog, 'Kaset dari paket'))
+  await expect(dialog).toContainText('Pesan di sisi B kaset')
+})
