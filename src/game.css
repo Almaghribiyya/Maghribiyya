@@ -31,6 +31,14 @@
   color: #efbf77;
   font: 1.3rem var(--pixel);
 }
+.game-time {
+  display: inline-flex;
+  gap: 6px;
+  align-items: baseline;
+}
+.phase-label {
+  font-size: 0.8rem;
+}
 .game-controls {
   margin-inline-start: auto;
   display: flex;
@@ -47,11 +55,23 @@
   background: #324e4f;
   color: #fbf0d8;
 }
-.travel-status {
+.journey-status {
   padding: 7px 12px;
   background: #29494a;
   font-size: 0.88rem;
   min-height: 34px;
+}
+.journey-status p:empty,
+.panel-body p:empty {
+  display: none;
+}
+.journey-status .active-goal {
+  font-weight: 700;
+}
+.witness-progress,
+.travel-note,
+.save-notice {
+  font-size: 0.82rem;
 }
 .world-view {
   flex: 1;
@@ -133,6 +153,8 @@
 .panel-body {
   display: grid;
   gap: 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .panel-body h3 {
   margin: 4px 0;
@@ -147,6 +169,54 @@
 .panel-body button[aria-pressed='true'] {
   background: #29494a;
   color: #fff8e5;
+}
+.panel-body button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.answer-options,
+.map-comparison,
+.hint-controls,
+.hint-controls > div {
+  display: grid;
+  gap: 8px;
+}
+.hint-controls > div:empty {
+  display: none;
+}
+.evidence-details > summary {
+  min-height: 44px;
+  padding: 9px 11px;
+  border: 1px solid #61776e;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 650;
+}
+.evidence-details[open] {
+  padding-bottom: 8px;
+  border-bottom: 1px solid #a39175;
+}
+.evidence-details > p,
+.evidence-details > .radio-logo {
+  margin: 6px 10px;
+}
+.evidence-notes dl {
+  margin: 4px 0 0;
+  padding: 0 0 8px;
+}
+.evidence-source,
+.scene-progress {
+  color: #395352;
+  font-size: 0.9rem;
+}
+.courier-thought {
+  border-left: 3px solid #61776e;
+  padding-inline-start: 10px;
+  font-style: italic;
+}
+.map-comparison ul {
+  margin: 0;
+  padding-inline-start: 1.25em;
 }
 .book-tabs {
   display: flex;
@@ -192,6 +262,7 @@
 }
 .radio-dial {
   display: grid;
+  min-width: 0;
   gap: 8px;
   padding: 12px;
   background: #29494a;

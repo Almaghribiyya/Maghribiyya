@@ -5,10 +5,11 @@
     "tagline": "Satu Kampung, Seribu Misteri.",
     "enter": "Periksa paket",
     "village": "Kampung Maghribiyya",
-    "heading": "Kurir baru, ya?",
-    "intro": "Kuliah baru selesai. Di dasar tasmu masih ada satu paket yang tak tercatat di daftar kiriman.",
+    "heading": "Paket terakhir hari ini",
+    "intro": "Sepulang kuliah, kamu kerja paruh waktu sebagai kurir baru Maghrib Express. Jumat ini, pukul 16.30, mestinya semua kiriman sudah beres. Tapi masih ada satu paket di tasmu, dan paket itu tak ada di daftar kantor.",
     "name": "Nama panggilan",
     "alias": "Boleh pakai nama samaran",
+    "nameRequired": "Isi nama panggilan dulu.",
     "avatar": "Pilih kurir",
     "l": "Laki-laki",
     "p": "Perempuan",
@@ -16,12 +17,12 @@
     "number": "MGE-071103-000",
     "sender": "Pengirim",
     "receiver": "Penerima",
-    "recipient": "Penyiar terakhir Radio Maghrib FM",
+    "recipient": "Penyiar acara penutup Radio Maghrib FM",
     "addressLabel": "Alamat",
-    "address": "Rumah biru sesudah warung, sebelum jembatan. Kampung Maghribiyya.",
+    "address": "Rumah biru di jalan utama, setelah warung dan sebelum jembatan. Kampung Maghribiyya.",
     "sentLabel": "Tanggal kirim",
     "sent": "Sabtu, 8 November 2003",
-    "note": "Itu namamu. Dan tanggal kirimnya… besok.",
+    "note": "Kenapa nama pengirimnya namaku? Hari ini masih tanggal 7, tapi paket ini bertanggal 8. Mungkin kantor salah catat. Aku cari penerimanya dulu, mulai dari warung.",
     "find": "Cari alamat",
     "motto": "Selalu sampai pada waktunya."
   },
@@ -36,7 +37,8 @@
     "ronda": "Pos ronda",
     "foto": "Bekas studio foto",
     "tua": "Rumah tua No. 0",
-    "empty": "Tanah kosong",
+    "empty": "Lahan kosong",
+    "changed": "Rumah di ujung gang",
     "six": "Rumah No. 6"
   },
   "book": {
@@ -47,9 +49,17 @@
       "bukti": "Bukti",
       "denah": "Denah"
     },
-    "empty": "Belum ada catatan.",
     "places": "Daftar tujuan",
-    "compare": "Bandingkan denah"
+    "compare": "Bandingkan denah sore dan malam",
+    "status": "Status paket",
+    "searchAddress": "Alamat masih dicari.",
+    "searchRecipient": "Kunci No. 6 sudah dikembalikan. Penerimanya masih dicari.",
+    "recipientFound": "Penerima yang dituju: Nisa, penyiar acara penutup.",
+    "inBag": "Paket masih di tas.",
+    "keepWaybill": "Resi paket dari tasmu. Nama pengirim sama dengan namamu dan tanggal kirimnya satu hari setelah hari ini.",
+    "waybill": "Resi dari paket",
+    "waybillSource": "Menempel pada paket yang ditemukan di dalam tas.",
+    "next": "Tujuan sekarang"
   },
   "world": {
     "close": "Tutup",
@@ -57,7 +67,6 @@
     "map": "Denah kampung",
     "walk": "Berjalan ke",
     "ride": "Naik motor ke",
-    "arrived": "Tiba di",
     "zoomIn": "Perbesar denah",
     "zoomOut": "Perkecil denah",
     "recenter": "Ikuti kurir"

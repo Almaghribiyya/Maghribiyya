@@ -1,60 +1,65 @@
 {
-  "title": "Pemutar Radio Maghrib FM",
+  "title": "Radio di studio",
   "channels": [
     {
       "frequency": "88.2",
-      "text": "Gitar dua akor."
+      "text": "[Petikan gitar.]"
     },
     {
       "frequency": "91.5",
-      "text": "Tambal ban Bang Ucup. Tekanan ban boleh turun, semangat jangan."
+      "text": "[Dua nada iklan.] Tambal ban Bang Ucup. Tekanan ban boleh turun, semangat jangan."
     },
     {
       "frequency": "96.7",
-      "text": "Jadwal pasar besok."
+      "text": "[Tiga nada pendek.] Jadwal pasar besok."
     },
     {
       "frequency": "101.3",
-      "text": "Radio Maghrib FM. Menemani Anda, dari kemarin hingga esok hari."
+      "text": "[Tiga nada naik.] Radio Maghrib FM. Menemani Anda, dari kemarin hingga esok hari."
     },
     {
       "frequency": "107.0",
-      "text": "Derau, disusul napas pendek."
+      "text": "[Suara berdesis.]"
     }
   ],
-  "legend": "Lambang tiga garis",
-  "display": "Kanal FM",
-  "next": "Kanal berikutnya",
-  "previous": "Kanal sebelumnya",
-  "lock": "Kunci siaran",
-  "warningDengar": "Terima kasih sudah mau mendengar. Ada satu sisi lagi yang perlu didengar.",
-  "warningBuru": "Bu Yati titip pesan. Kalau orang tua bicara, didengarkan dulu, ya.",
-  "announcement": "Sabtu, 8 November. Kami menerima laporan kehilangan seorang kurir bernama {nama}. Terakhir terlihat di rumah nomor nol.",
-  "nisa": "Lho, aku belum baca itu. Kertas beritanya saja masih kosong.",
-  "cassette": "Pemutar dan arsip kaset",
-  "play": "Putar rekaman",
-  "played": "Memutar pola bunyi. Transkrip tetap tersedia.",
-  "silent": "Suara nonaktif. Baca transkrip di bawah.",
-  "transcript": "Bel sepeda. Tiga nada naik. Satu ketuk kayu. Suara kertas dibalik.",
-  "table": "Jadwal studio",
-  "headers": ["Jam", "Acara", "Tanda pembuka"],
+  "display": "Frekuensi FM",
+  "next": "Frekuensi berikutnya",
+  "previous": "Frekuensi sebelumnya",
+  "lock": "Konfirmasi frekuensi",
+  "warningDengar": "Suara di akhir siaran berbisik, “Terima kasih sudah mendengar. Masih ada satu sisi lagi.”",
+  "warningBuru": "Suara di akhir siaran berbisik, “Bu Yati titip pesan. Kalau orang tua bicara, dengarkan dulu, ya.”",
+  "nisa": "Nisa menarik napas. “Ini suaraku. Tapi berita itu belum pernah kubacakan.”",
+  "cassette": "Kaset dari paket",
+  "play": "Putar ulang pembuka",
+  "played": "Pembuka sedang diputar.",
+  "silent": "Suara mati. Urutan bunyinya bisa dibaca di transkrip.",
+  "transcript": "Bunyi bel sepeda → tiga nada pendek → satu ketukan kayu. Setelah itu terdengar kertas dibalik.",
+  "table": "Jadwal siaran Radio Maghrib FM",
+  "headers": ["Mulai", "Acara", "Bunyi pembuka"],
   "schedule": [
-    ["16.30", "Lagu permintaan", "Bel sepeda, dua nada"],
-    ["17.30", "Salam terakhir", "Bel sepeda, tiga nada, satu ketuk"],
-    ["18.15", "Menutup pintu", "Tiga nada, dua ketuk"]
+    ["16.30", "Lagu Permintaan", "Bel sepeda, dua nada pendek"],
+    ["17.30", "Salam Terakhir", "Bel sepeda, tiga nada pendek, satu ketukan kayu"],
+    ["18.15", "Menutup Pintu", "Tiga nada pendek, dua ketukan kayu"]
   ],
-  "flip": "Balik pita",
-  "sideTitle": "Pesan kaset sisi B",
-  "side": "Kalau kamu mendengar ini, aku masih bisa pulang. Tunjukkan fotonya pada Nisa dan minta dia menghapus pengumumannya.",
+  "flip": "Balik kaset ke sisi B",
+  "sideTitle": "Pesan di sisi B kaset",
+  "side": "Kalau kamu mendengar ini, aku masih bisa pulang. Tunjukkan foto lama itu pada Nisa dan minta dia menghapus pengumumannya.",
   "enable": "Nyalakan suara",
   "mute": "Matikan suara",
   "soundUnavailable": "Audio tidak tersedia di peramban ini. Semua petunjuk dapat dibaca.",
-  "personal": "Efek personal",
   "personalLine": "Ada yang mencarimu.",
   "tab": "Tadi ke mana?",
   "compare": [
-    "Rumah No. 6: kisi persegi tetap ada, cat biru menghilang.",
-    "Bengkel Bang Ucup: pintu gulung tertutup.",
-    "Di timur studio foto: lahan kosong berubah menjadi rumah dengan kisi bulan sabit."
-  ]
+    "Rumah No. 6: cat birunya pudar, tapi teralis jendelanya tetap kotak-kotak.",
+    "Bengkel Bang Ucup: pintu gulung yang tadi terbuka kini tertutup.",
+    "Sebelah kanan bekas studio foto: lahan kosong berubah menjadi rumah dengan teralis jendela bermotif bulan sabit. Letaknya masih sebelum sungai."
+  ],
+  "instructions": "Ketuk angka, pakai panah, atau geser untuk mencoba frekuensi. Baca teks siarannya, lalu konfirmasi kalau sudah cocok dengan selebaran.",
+  "flyerTitle": "Baca selebaran Pak RT",
+  "flyer": "Radio Maghrib FM • 101 koma … Angka terakhir di cetakan luntur. Tulisan di bawah lambang berbunyi “Hitung garisnya untuk tahu angka terakhir.”",
+  "flyerMark": "Lambang selebaran bergambar tiga garis.",
+  "transcriptTitle": "Urutan bunyi pembuka",
+  "sideSource": "Di balik sisi A kaset dari paket.",
+  "sideLocked": "Sisi A berisi pembuka yang bisa dicocokkan dengan jadwal. Periksa dulu jam siarannya.",
+  "personal": "Efek saat kembali ke tab"
 }

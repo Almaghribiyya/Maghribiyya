@@ -6,7 +6,7 @@ import { button, element } from './ui'
 
 export function duration(ms: number) {
   const seconds = Math.floor(ms / 1000)
-  return Math.floor(seconds / 60) + ' m ' + String(seconds % 60).padStart(2, '0') + ' d'
+  return Math.floor(seconds / 60) + ' menit ' + (seconds % 60) + ' detik'
 }
 const proofCount = (run: Journey) => run.step + Number(run.photo) + Number(run.sideB)
 
@@ -33,6 +33,7 @@ function rows(run: Journey, masked = false): [string, string][] {
     [labels.trait, trait],
     [labels.decision, endingText.decisions[decision]],
     [labels.ending, endingText.endings[ending].title],
+    [labels.package, endingText.outcomes[ending]],
   ]
 }
 
@@ -118,8 +119,10 @@ export function finalReceipt(run: Journey, restart: () => void) {
     element('p', id.opening.brand, 'tag'),
     element('h3', id.opening.number, 'final-code'),
     element('p', endingText.endings[result].text),
-    list,
   ]
+  if (result === 'tepat' && (!run.photo || !run.sideB))
+    nodes.push(element('p', endingText.looseEnd, 'courier-thought'))
+  nodes.push(list)
   if (result === 'kembali') nodes.push(element('p', endingText.thanks))
   nodes.push(label, download)
   if (typeof navigator.share === 'function' && typeof navigator.canShare === 'function') {

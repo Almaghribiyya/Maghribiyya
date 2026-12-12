@@ -76,6 +76,8 @@ for (const node of document.querySelectorAll<HTMLElement>('[data-copy]')) {
   node.textContent = id.opening[key]
 }
 name.placeholder = id.opening.alias
+name.addEventListener('invalid', () => name.setCustomValidity(id.opening.nameRequired))
+name.addEventListener('input', () => name.setCustomValidity(''))
 for (const avatar of ['l', 'p'] as const) {
   const canvas = element('canvas', undefined, 'avatar-preview')
   canvas.width = 28

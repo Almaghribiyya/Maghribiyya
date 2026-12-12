@@ -6,7 +6,7 @@ import { dispatch, canAnswer, witnesses, type Action, type Journey } from './cor
 import type { Prefs, Slot } from './core/save'
 import save from './content/save.json'
 import { exportRun, settings } from './save-menu'
-import { finale, keys, phase, type Decision } from './core/rules'
+import { finale, phase, type Decision } from './core/rules'
 import endingText from './content/finale.json'
 import { finalReceipt } from './receipt'
 import { StorageService } from './storage'
@@ -22,10 +22,16 @@ const witnessesSet = new Set<Person>(witnesses)
 
 export class Game {
   readonly node = element('main', undefined, 'game')
-  readonly status = element('p', undefined, 'travel-status')
+  readonly status = element('div', undefined, 'journey-status')
   readonly world: WorldView
   readonly clock = element('time')
+  private readonly phaseLabel = element('span', undefined, 'phase-label')
   private readonly book: HTMLButtonElement
+  private readonly objective = element('p', undefined, 'active-goal')
+  private readonly progress = element('p', undefined, 'witness-progress')
+  private readonly travel = element('p', undefined, 'travel-note')
+  private readonly notice = element('p', undefined, 'save-notice')
+  private readonly hints = new Map<number, number>()
   private run: Journey
   private feedback = ''
   private channel = 0
@@ -67,7 +73,7 @@ export class Game {
       },
       { signal: this.lifecycle.signal, capture: true },
     )
-    this.book = button(id.book.name, () => this.openBook('kiriman', this.book))
+    this.book = button(id.book.name, () => this.openBook('petunjuk', this.book))
     const map = button(id.book.tabs.denah, () => this.openBook('denah', map))
     const controls = element('nav', undefined, 'game-controls')
     const settings = button(id.world.settings, () => this.openSettings(settings))
@@ -77,7 +83,9 @@ export class Game {
       signal: this.lifecycle.signal,
     })
     const bar = element('div', undefined, 'game-bar')
-    bar.append(element('span', id.opening.brand), this.clock, controls)
+    const when = element('span', undefined, 'game-time')
+    when.append(this.phaseLabel, this.clock)
+    bar.append(element('span', id.opening.brand), when, controls)
     this.status.setAttribute('role', 'status')
     this.world = new WorldView(
       this.worldOptions(),
@@ -89,10 +97,11 @@ export class Game {
         this.showScene()
       },
       (place, riding) => {
-        this.status.textContent =
-          (riding ? id.world.ride : id.world.walk) + ' ' + placeName(place, this.phase)
+        this.travel.textContent =
+          (riding ? id.world.ride : id.world.walk) + ' ' + this.locationName(place)
       },
     )
+    this.status.append(this.objective, this.progress, this.travel, this.notice)
     this.node.append(bar, this.status, this.world.node)
     this.updateWorld()
   }
@@ -112,10 +121,33 @@ export class Game {
   private get index() {
     return phaseIndex[this.phase]
   }
+  private locationName(place: Place) {
+    return placeName(place, this.phase, this.run.step >= 5)
+  }
+  private goal() {
+    const { decision, step, firstReply, interviews, place } = this.run
+    if (decision) return story.progress.done
+    if (step === 0 && firstReply) return story.progress.address
+    if (step === 1) {
+      if (interviews.length === witnesses.length) return story.progress.chooseWork
+      const next = witnesses.find((person) => !interviews.includes(person))
+      if (next && interviews.length === 2)
+        return story.progress.lastWitness
+          .replace('{nama}', story.cast[next].name)
+          .replace('{tempat}', this.locationName(story.cast[next].places[0] as Place))
+    }
+    if (step === 2 && place === 'studio') return story.progress.radio
+    if (step === 3 && place !== 'studio') return story.progress.tape
+    if (step === 5 && place === 'tua') return story.progress.decide
+    return story.goals[step]!
+  }
+  private witnessProgress() {
+    return story.progress.witnesses + ' · ' + this.run.interviews.length + '/' + witnesses.length
+  }
   private worldOptions() {
     const slot = this.index
     const population = people
-      .filter((person) => person !== 'nisa' || this.run.step >= 3)
+      .filter((person) => person !== 'nisa' || this.run.step >= 2)
       .map((person, i) => {
         const location = story.cast[person].places[slot]!
         const point =
@@ -127,11 +159,11 @@ export class Game {
         return { person, point: { x: point.x + (i % 2 ? 1.15 : -1.15), y: point.y + 0.55 } }
       })
     const goal =
-      this.run.step === 0
+      this.run.step === 0 && !this.run.firstReply
         ? 'warung'
         : this.run.step === 2 || this.run.step === 3
           ? 'studio'
-          : this.run.step >= 4
+          : this.run.step === 5 && !this.run.decision
             ? 'tua'
             : undefined
     return {
@@ -141,6 +173,7 @@ export class Game {
       minimum: this.minimum || this.prefs.minimum,
       light: this.prefs.light,
       people: population,
+      houseIdentified: this.run.step >= 5,
       goal,
     } satisfies ConstructorParameters<typeof WorldView>[0]
   }
@@ -149,10 +182,15 @@ export class Game {
     const time = story.clock[this.phase]
     this.clock.textContent = time
     this.clock.dateTime = '2003-11-07T' + time.replace('.', ':')
-    this.status.textContent =
-      (this.conflicted ? save.conflict : this.storage.ephemeral ? save.memory : '') +
-      ' ' +
-      story.goals[this.run.step]!
+    this.phaseLabel.textContent = [save.first, save.second, save.third][this.index]!
+    this.objective.textContent = this.goal()
+    this.progress.textContent = this.run.step === 1 ? this.witnessProgress() : ''
+    this.travel.textContent = ''
+    this.notice.textContent = this.conflicted
+      ? save.conflict
+      : this.storage.ephemeral
+        ? save.memory
+        : ''
     this.world.update(this.worldOptions())
   }
   private act(action: Action) {
@@ -168,10 +206,33 @@ export class Game {
   }
   private showScene() {
     const place = this.run.place
-    const title = placeName(place, this.phase)
+    const step = this.run.step
+    const title = this.locationName(place)
     const desc =
-      place === 'tua' && this.phase !== 'malam' ? story.locations.empty : story.locations[place]
+      place === 'tua' && this.phase !== 'malam'
+        ? story.locations.empty
+        : place === 'biru' && this.phase === 'malam'
+          ? story.ui.sixAtNight
+          : story.locations[place]
     const nodes: Node[] = [element('p', desc)]
+    if (step === 0) {
+      if (place === 'warung' && !this.run.firstReply)
+        nodes.push(element('p', story.replies.required))
+      const direction = Object.entries(story.puzzles[0]!.wrongByChoice ?? {}).find(
+        ([candidate]) => place === candidate,
+      )
+      if (direction) nodes.push(element('p', direction[1], 'story-feedback'))
+    }
+    if (step === 1) {
+      nodes.push(element('p', this.witnessProgress(), 'scene-progress'))
+      if (this.run.interviews.length === 0) nodes.push(element('p', story.ui.sceneWork))
+    }
+    if (place === 'studio' && step < 2) nodes.push(element('p', story.ui.sceneEarlyRadio))
+    if (place === 'studio' && step === 3) nodes.push(element('p', story.ui.nowPlay))
+    if (canAnswer(this.run) && step !== 2) {
+      const puzzle = story.puzzles[step]!
+      nodes.push(button(puzzle.action, () => this.showPuzzle(), 'primary'))
+    }
     for (const person of people) {
       const location = story.cast[person].places[this.index]
       if (
@@ -180,29 +241,22 @@ export class Game {
         (location === 'jembatan' && place === 'bengkel')
       ) {
         const name =
-          person === 'nisa' && this.run.step < 3 ? 'penyiar di balik kaca' : story.cast[person].name
+          person === 'nisa' && step < 2 ? story.cast.nisa.hidden : story.cast[person].name
         nodes.push(button(story.ui.talk + ' ' + name, () => this.talk(person)))
       }
     }
-    if (place === 'warung' && !this.run.firstReply) nodes.push(element('p', story.replies.required))
-    if (place === 'foto' && this.run.step >= 2)
-      nodes.push(button(story.photo.title, () => this.showPhoto()))
-    if (place === 'studio' && this.run.step >= 2) {
-      nodes.push(button(radio.title, () => this.showRadio()))
-      if (this.run.step >= 3) nodes.push(button(radio.cassette, () => this.showTape()))
+    if (place === 'foto' && step >= 2) nodes.push(button(story.photo.title, () => this.showPhoto()))
+    if (place === 'studio' && step >= 2) {
+      nodes.push(button(radio.title, () => this.showRadio(), step === 2 ? 'primary' : undefined))
+      if (step >= 3) nodes.push(button(radio.cassette, () => this.showTape()))
     }
-    if (place === 'tua' && this.run.step === 5)
+    if (place === 'tua' && step === 5)
       nodes.push(button(endingText.title, () => this.showFinale(), 'primary'))
-    if (place === 'tua' && this.run.step >= 4)
+    if (place === 'tua' && step >= 4)
       nodes.push(
         button(id.book.compare, () => this.openBook('denah', undefined, () => this.showScene())),
       )
     if (this.feedback) nodes.push(element('p', this.feedback, 'story-feedback'))
-    if (canAnswer(this.run)) {
-      const puzzle = story.puzzles[this.run.step]
-      if (puzzle && this.run.step !== 2)
-        nodes.push(button(puzzle.question, () => this.showPuzzle()))
-    }
     this.panel.show(title, nodes, this.sceneTrigger, 'scene')
   }
   private talk(person: Person) {
@@ -210,7 +264,7 @@ export class Game {
       key = person + ':' + this.phase
     const repeated = this.run.visits.includes(key)
     this.act({ type: 'talk', person, phase: this.phase })
-    const personName = person === 'nisa' && this.run.step < 3 ? 'Penyiar di balik kaca' : cast.name
+    const personName = person === 'nisa' && this.run.step < 2 ? story.cast.nisa.hidden : cast.name
     const portrait = element('canvas', undefined, 'portrait')
     portrait.width = 64
     portrait.height = 64
@@ -223,8 +277,12 @@ export class Game {
     const line =
       this.run.step === 1 && witnessesSet.has(person)
         ? story.interviews[person as keyof typeof story.interviews]
-        : (repeated ? cast.again : cast.lines)[this.index]!
+        : person === 'nisa' && this.run.step === 2
+          ? story.cast.nisa.beforeRadio
+          : (repeated ? cast.again : cast.lines)[this.index]!
     const nodes: Node[] = [portrait, this.speech(line)]
+    if (this.run.step === 1 && witnessesSet.has(person))
+      nodes.push(element('p', this.witnessProgress(), 'scene-progress'))
     if (person === 'yati' && this.priorVisits)
       nodes.unshift(element('p', endingText.memories[Math.min(1, this.priorVisits - 1)]!))
     if (person === 'nisa' && this.run.step === 5)
@@ -311,41 +369,60 @@ export class Game {
     nodes.push(button(story.ui.return, () => this.showScene()))
     this.panel.show(story.photo.title, nodes, this.sceneTrigger, 'scene')
   }
-  private showPuzzle(selected?: string, hints = 0) {
+  private showPuzzle() {
     const step = this.run.step,
       puzzle = story.puzzles[step]
     if (!puzzle || !canAnswer(this.run)) return
-    const failures = this.run.errorsByPuzzle[step] ?? 0
-    const nodes: Node[] = []
+    const nodes: Node[] = [element('p', puzzle.intro)]
     if (this.feedback) nodes.push(element('p', this.feedback, 'story-feedback'))
-    for (const [value, label] of puzzle.options) {
-      const option = button(label!, () => this.showPuzzle(value, hints))
-      option.setAttribute('aria-pressed', String(selected === value))
-      nodes.push(option)
+    if (step === 0) {
+      const resi = element('details', undefined, 'evidence-details')
+      resi.append(
+        element('summary', story.ui.readWaybill),
+        waybill(this.run.name),
+        element('p', story.ui.mapText),
+      )
+      nodes.push(resi)
     }
-    if (step === 3) nodes.unshift(...this.tapeDetails())
-    if (step === 4) nodes.unshift(...this.maps())
-    this.addHints(
-      nodes,
-      hints,
-      failures,
-      (next) => this.showPuzzle(selected, next),
-      () => this.showPuzzle(keys[step], 2),
+    if (step === 1) nodes.push(this.witnessNotes())
+    if (step === 3) nodes.push(...this.tapeDetails())
+    if (step === 4) nodes.push(element('p', story.proofs[3]!.text), this.maps())
+
+    let selected: string | undefined
+    const options = element('div', undefined, 'answer-options')
+    const confirm = button(
+      story.ui.confirm,
+      () => {
+        if (selected !== undefined) this.submit(step, selected)
+      },
+      'primary',
     )
-    if (selected) nodes.push(button(story.ui.confirm, () => this.submit(step, selected), 'primary'))
+    confirm.disabled = true
+    for (const [value, label] of puzzle.options) {
+      const option = button(label!, () => {
+        selected = value
+        for (const sibling of options.children)
+          sibling.setAttribute('aria-pressed', String(sibling === option))
+        confirm.disabled = false
+      })
+      option.setAttribute('aria-pressed', 'false')
+      options.append(option)
+    }
     nodes.push(
-      button(story.ui.check, () =>
-        this.openBook('petunjuk', undefined, () => this.showPuzzle(selected, hints)),
-      ),
+      options,
+      confirm,
+      this.hintControls(step),
+      button(story.ui.return, () => this.showScene()),
     )
-    nodes.push(button(story.ui.return, () => this.showScene()))
     this.panel.show(puzzle.question, nodes, this.sceneTrigger, 'scene')
   }
   private submit(step: number, value: string) {
     const puzzle = story.puzzles[step]!
     this.act({ type: 'answer', puzzle: step, value })
     if (this.run.step === step) {
-      this.feedback = puzzle.wrong
+      this.feedback =
+        Object.entries(puzzle.wrongByChoice ?? {}).find(([key]) => key === value)?.[1] ??
+        puzzle.wrong
       if (step === 2) this.showRadio()
       else this.showPuzzle()
       return
@@ -365,8 +442,9 @@ export class Game {
       [
         proofArt(art[step]!),
         element('p', puzzle.right),
-        ...extra,
         element('p', this.fill(proof.text), 'story-feedback'),
+        ...extra,
+        element('p', puzzle.reaction, 'courier-thought'),
         element('p', story.ui.obtained),
         button(story.ui.continue, () => this.panel.dialog.close(), 'primary'),
       ],
@@ -381,7 +459,7 @@ export class Game {
     if (this.run.photo) evidence.append(element('li', story.photo.title))
     if (this.run.sideB) evidence.append(element('li', radio.sideTitle))
     const nodes: Node[] = [
-      element('p', story.cast.nisa.lines[2]),
+      element('p', story.ui.porch),
       element('h3', endingText.reviewHeading),
       evidence,
     ]
@@ -397,7 +475,7 @@ export class Game {
     this.panel.show(
       endingText.confirm,
       [
-        element('p', endingText.decisions[decision]),
+        element('p', endingText.consequences[decision]),
         button(
           endingText.confirm,
           () => {
@@ -449,20 +527,43 @@ export class Game {
     return text.replaceAll('{nama}', () => this.run.name)
   }
 
-  private addHints(
-    nodes: Node[],
-    hints: number,
-    failures: number,
-    show: (level: number) => void,
-    reveal: () => void,
-  ) {
-    const puzzle = story.puzzles[this.run.step]!
-    for (const hint of puzzle.help.slice(0, hints)) nodes.push(element('p', hint, 'story-feedback'))
-    const available = Math.max(1, Math.min(2, failures))
-    if (hints < available) nodes.push(button(story.ui.hint, () => show(hints + 1)))
-    if (failures >= 3) nodes.push(button(story.ui.show, reveal))
+  private hintControls(step: number) {
+    const help = story.puzzles[step]!.help
+    const section = element('section', undefined, 'hint-controls')
+    const hints = element('div')
+    hints.setAttribute('aria-live', 'polite')
+    let level = this.hints.get(step) ?? 0
+    for (const text of help.slice(0, level)) hints.append(element('p', text, 'story-feedback'))
+    section.append(hints)
+    if (level >= help.length) return section
+
+    if ((this.run.errorsByPuzzle[step] ?? 0) >= 2) section.append(element('p', story.ui.offerHint))
+    const next = button(level === 0 ? story.ui.hint : story.ui.nextHint, () => {
+      const hint = element('p', help[level], 'story-feedback')
+      hints.append(hint)
+      this.hints.set(step, ++level)
+      if (level === help.length) {
+        hint.tabIndex = -1
+        hint.focus()
+        next.remove()
+      } else next.textContent = story.ui.nextHint
+    })
+    section.append(next)
+    return section
   }
-  private showRadio(hints = 0) {
+  private flyer() {
+    const details = element('details', undefined, 'evidence-details')
+    const logo = element('span', '▰ ▰ ▰', 'radio-logo')
+    logo.setAttribute('aria-hidden', 'true')
+    details.append(
+      element('summary', radio.flyerTitle),
+      logo,
+      element('span', radio.flyerMark, 'sr'),
+      element('p', radio.flyer),
+    )
+    return details
+  }
+  private showRadio() {
     const dial = element('div', undefined, 'radio-dial')
     const title = element('strong', undefined, 'radio-frequency')
     const readout = element('p', undefined, 'radio-transcript')
@@ -502,35 +603,21 @@ export class Game {
     controls.insertBefore(title, controls.lastChild)
     dial.append(controls, label, slider, presets, readout)
     set(this.channel, false)
-    const logo = element('div', '▰ ▰ ▰', 'radio-logo')
-    logo.setAttribute('aria-hidden', 'true')
     const nodes: Node[] = [
-      logo,
-      element('p', radio.legend),
-      element('p', story.proofs[1]!.text),
+      element('p', story.puzzles[2]!.question),
+      element('p', radio.instructions),
+      this.flyer(),
       dial,
     ]
     if (this.feedback) nodes.push(element('p', this.feedback, 'story-feedback'))
     if (this.run.step === 2) {
-      this.addHints(
-        nodes,
-        hints,
-        this.run.errorsByPuzzle[2],
-        (next) => this.showRadio(next),
-        () => {
-          set(
-            radio.channels.findIndex((entry) => entry.frequency === keys[2]),
-            false,
-          )
-          this.showRadio(2)
-        },
-      )
       nodes.push(
         button(
           radio.lock,
           () => this.submit(2, radio.channels[this.channel]!.frequency),
           'primary',
         ),
+        this.hintControls(2),
       )
     }
     nodes.push(button(story.ui.return, () => this.showScene()))
@@ -561,7 +648,7 @@ export class Game {
       body.append(row)
     }
     table.append(head, body)
-    return [status, play, audioStatus, table]
+    return [element('h3', radio.transcriptTitle), status, play, audioStatus, table]
   }
   private showTape() {
     const nodes = [proofArt(this.run.sideB ? 'tape-back' : 'tape'), ...this.tapeDetails()]
@@ -574,22 +661,39 @@ export class Game {
             this.showTape()
           }),
         )
-    }
+    } else nodes.push(element('p', radio.sideLocked))
     nodes.push(button(story.ui.return, () => this.showScene()))
     this.panel.show(radio.cassette, nodes, this.sceneTrigger, 'scene')
   }
   private maps() {
-    const nodes: Node[] = [
-      element('h3', story.ui.before),
-      snapshot('sore'),
-      element('p', story.ui.mapText),
-    ]
-    if (this.run.step >= 4) {
-      const comparison = element('ul')
-      for (const text of radio.compare) comparison.append(element('li', text))
-      nodes.push(element('h3', story.ui.after), snapshot('malam'), comparison)
+    const section = element('section', undefined, 'map-comparison')
+    if (this.run.step < 4) {
+      const image = snapshot('sore')
+      image.setAttribute('aria-hidden', 'true')
+      section.append(element('h3', story.ui.before), image, element('p', story.ui.mapText))
+      return section
     }
-    return nodes
+
+    const switcher = element('div', undefined, 'book-tabs')
+    const map = element('div')
+    const show = (moment: 'sore' | 'malam') => {
+      const image = snapshot(moment)
+      image.setAttribute('aria-hidden', 'true')
+      map.replaceChildren(
+        image,
+        element('p', moment === 'sore' ? story.ui.soreMap : story.ui.nightMap),
+      )
+      afternoon.setAttribute('aria-pressed', String(moment === 'sore'))
+      night.setAttribute('aria-pressed', String(moment === 'malam'))
+    }
+    const afternoon = button(story.ui.before, () => show('sore'))
+    const night = button(story.ui.after, () => show('malam'))
+    const comparison = element('ul')
+    for (const text of radio.compare) comparison.append(element('li', text))
+    show('malam')
+    switcher.append(afternoon, night)
+    section.append(switcher, map, comparison)
+    return section
   }
   private openSettings(trigger: HTMLElement) {
     const status = element('p')
@@ -674,6 +778,36 @@ export class Game {
     this.titleTimer = window.setTimeout(() => this.resetTitle(), 4000)
   }
 
+  private witnessNotes() {
+    const section = element('section', undefined, 'evidence-notes')
+    const list = element('dl')
+    for (const person of witnesses) {
+      list.append(
+        element('dt', story.cast[person].name),
+        element(
+          'dd',
+          this.run.interviews.includes(person)
+            ? story.interviews[person]
+            : story.ui.missing +
+                ' · ' +
+                this.locationName(story.cast[person].places[this.index] as Place),
+        ),
+      )
+    }
+    section.append(element('h3', story.ui.observers), list)
+    return section
+  }
+
+  private bookEvidence(title: string, source: string, text: string) {
+    const section = element('section', undefined, 'evidence-notes')
+    section.append(
+      element('h3', title),
+      element('p', source, 'evidence-source'),
+      element('p', this.fill(text)),
+    )
+    return section
+  }
+
   openBook(tab: Tab, trigger?: HTMLElement, resume?: () => void) {
     const tabs = element('div', undefined, 'book-tabs')
     for (const key of Object.keys(id.book.tabs) as Tab[]) {
@@ -686,23 +820,38 @@ export class Game {
       content.push(
         element('h3', id.opening.number),
         waybill(this.run.name),
-        element('p', id.opening.motto),
+        element('p', id.book.keepWaybill),
+        element('h3', id.book.status),
+        element(
+          'p',
+          this.run.decision
+            ? endingText.outcomes[finale(this.run, this.run.decision)]
+            : this.run.step === 0
+              ? id.book.searchAddress
+              : this.run.step === 1
+                ? id.book.searchRecipient
+                : id.book.recipientFound + ' ' + id.book.inBag,
+        ),
       )
     else if (tab === 'denah') {
       const list = element('ul', undefined, 'place-list')
       for (const place of ids) {
         const item = element('li')
         item.append(
-          button(placeName(place, this.phase), () => {
+          button(this.locationName(place), () => {
             this.panel.dialog.close()
             this.world.go(place)
           }),
         )
         list.append(item)
       }
-      content.push(element('h3', id.book.places), list, ...this.maps())
+      const maps = this.maps()
+      if (this.run.step >= 4) content.push(maps)
+      content.push(element('h3', id.book.places), list)
+      if (this.run.step < 4) content.push(maps)
     } else if (tab === 'petunjuk') {
-      content.push(element('p', story.goals[this.run.step]!))
+      content.push(element('h3', id.book.next), element('p', this.goal()))
+      if (this.run.step === 1) content.push(element('p', this.witnessProgress()))
       if (this.run.firstReply)
         content.push(
           element(
@@ -711,38 +860,36 @@ export class Game {
           ),
         )
       if (this.run.step >= 1) {
-        content.push(element('h3', story.ui.observers))
-        for (const key of witnesses) {
-          content.push(
-            element(
-              'p',
-              story.cast[key].name +
-                ' · ' +
-                (this.run.interviews.includes(key) ? story.interviews[key] : story.ui.missing),
-            ),
-          )
-        }
+        content.push(this.witnessNotes())
       }
-      for (const proof of story.proofs.slice(0, this.run.step))
-        content.push(element('p', this.fill(proof.text)))
+      if (this.run.step >= 2) content.push(this.flyer())
+      if (this.run.step >= 4) content.push(element('p', story.proofs[3]!.text))
+      const shown = this.hints.get(this.run.step) ?? 0
+      for (const hint of story.puzzles[this.run.step]?.help.slice(0, shown) ?? [])
+        content.push(element('p', hint, 'story-feedback'))
       if (this.run.personalSeen) content.push(element('p', radio.personalLine))
     } else {
-      for (const proof of story.proofs.slice(0, this.run.step))
-        content.push(element('h3', proof.title), element('p', this.fill(proof.text)))
+      content.push(this.bookEvidence(id.book.waybill, id.book.waybillSource, id.book.keepWaybill))
+      for (const [i, proof] of story.proofs.slice(0, this.run.step).entries()) {
+        content.push(this.bookEvidence(proof.title, proof.source, proof.text))
+        if (i === 1) content.push(this.flyer())
+      }
       if (this.run.step >= 3)
         content.push(
           element('p', this.run.firstReply === 'buru' ? radio.warningBuru : radio.warningDengar),
           element('p', radio.nisa),
           ...this.tapeDetails(),
         )
-      if (this.run.sideB) content.push(element('h3', radio.sideTitle), element('p', radio.side))
+      if (this.run.sideB)
+        content.push(this.bookEvidence(radio.sideTitle, radio.sideSource, radio.side))
       if (this.run.photo)
         content.push(
-          element('h3', story.photo.title),
-          element('p', story.photo.front),
-          element('p', story.photo.text),
+          this.bookEvidence(
+            story.photo.title,
+            story.photo.source,
+            story.photo.front + ' ' + story.photo.text,
+          ),
         )
-      if (this.run.step === 0) content.push(element('p', id.book.empty))
     }
     if (resume) content.push(button(story.ui.return, resume))
     this.panel.show(id.book.name, content, trigger, 'book')

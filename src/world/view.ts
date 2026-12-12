@@ -11,8 +11,11 @@ import {
   type Facing,
 } from './pixels'
 
-export const placeName = (place: Place, phase: Phase) => {
-  if (place === 'tua' && phase !== 'malam') return id.places.empty
+export const placeName = (place: Place, phase: Phase, houseIdentified = false) => {
+  if (place === 'tua') {
+    if (phase !== 'malam') return id.places.empty
+    return houseIdentified ? id.places.tua : id.places.changed
+  }
   if (place === 'biru' && phase === 'malam') return id.places.six
   return id.places[place]
 }
@@ -24,6 +27,7 @@ type Options = {
   minimum: boolean
   light: boolean
   people: Walker[]
+  houseIdentified: boolean
   goal?: Place
 }
 
@@ -147,8 +151,9 @@ export class WorldView {
   update(options: Options) {
     this.options = options
     for (const [place, control] of this.markerButtons) {
-      control.setAttribute('aria-label', placeName(place, options.phase))
-      control.title = placeName(place, options.phase)
+      const name = placeName(place, options.phase, options.houseIdentified)
+      control.setAttribute('aria-label', name)
+      control.title = name
       control.classList.toggle('goal', place === (this.target ?? options.goal))
     }
     this.draw()

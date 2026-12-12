@@ -12,26 +12,37 @@
     "selipkan": "Selipkan di No. 6 sesuai alamat hari ini",
     "retur": "Kembalikan kepada pengirim"
   },
+  "consequences": {
+    "serahkan": "Nisa akan menerima paket dan memeriksa berita tentangmu.",
+    "selipkan": "Paket akan ditinggal di rumah No. 6, sesuai patokan yang kamu ikuti sore tadi.",
+    "retur": "Paket akan dibawa kembali ke pos. Nama di kolom pengirim adalah namamu."
+  },
+  "outcomes": {
+    "tepat": "Paket diterima Nisa. Berita diganti dengan lagu.",
+    "salah": "Paket kembali ke tangan kurir dengan dua cap.",
+    "kembali": "Paket dicatat sebagai kiriman yang dikembalikan ke pengirim.",
+    "nol": "Paket diterima Nisa. Berita di kaset dihapus."
+  },
   "endings": {
     "tepat": {
       "title": "Tepat Waktu",
       "recipient": "Nisa, Radio Maghrib FM",
-      "text": "Nisa mengganti pengumuman dengan lagu permintaan. Kau tiba di rumah sebelum makan malam. Besok pagi, sebuah kaset kosong terselip di tasmu."
+      "text": "Kamu menyerahkan paket pada Nisa. Ia mengganti berita tentang kurir yang hilang dengan lagu permintaan, dan kamu tiba di rumah sebelum makan malam. Sabtu pagi, ada kaset kosong di tasmu. Kamu tak ingat memasukkannya."
     },
     "salah": {
       "title": "Salah Alamat",
       "recipient": "Rumah No. 6",
-      "text": "Dari balik pintu terdengar bunyi stempel. Kau menengok tanganmu. Paket itu masih di sana, sekarang dengan dua cap."
+      "text": "Kamu menyelipkan paket di pintu No. 6. Dari dalam terdengar bunyi stempel, dan paket itu sudah kembali ke tanganmu. Sekarang ada dua cap: Jumat dan Sabtu."
     },
     "kembali": {
       "title": "Kembali ke Pengirim",
       "recipient": "{nama}",
-      "text": "Di pos, buku penerimaan Jumat sudah kau tandatangani. Besok, tangan yang sama akan mengirim paket ini."
+      "text": "Kamu membawa paket kembali ke pos. Di buku penerimaan Jumat sudah ada tanda tanganmu. Pada resi yang bertanggal Sabtu, namamu masih tertulis sebagai pengirim."
     },
     "nol": {
       "title": "Resi Nomor Nol",
       "recipient": "Nisa, Rumah No. 0",
-      "text": "Nisa melihat foto, memutar sisi B, lalu menghapus berita di pita sumber. Sabtu, namamu dibacakan sebagai pengirim salam untuk Bu Yati. Di foto lama, di tempatmu berdiri, tinggal payung yang menetes."
+      "text": "Kamu menyerahkan paket dan menunjukkan foto 1998. Setelah mendengar sisi B kaset, Nisa menghapus berita tentangmu dari rekaman. Sabtu, namamu dibacakan sebagai pengirim salam untuk Bu Yati. Di foto lama, di tempat orang berjaket kurir itu berdiri, kini tinggal payung yang menetes."
     }
   },
   "traits": {
@@ -47,9 +58,11 @@
     "trait": "Sifat kurir",
     "received": "Tanggal terima",
     "ending": "Hasil",
+    "package": "Nasib paket",
     "decision": "Keputusan"
   },
   "received": "Jumat, 7 November 2003",
+  "looseEnd": "Di studio, pemutar kaset masih menyala. Ada ruang kosong di rak dekat meja.",
   "thanks": "Terima kasih telah mempercayakan hari kemarin Anda kepada kami.",
   "download": "Unduh resi PNG",
   "share": "Bagikan resi",
